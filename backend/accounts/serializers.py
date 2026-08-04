@@ -81,6 +81,6 @@ class RecruiterRegistrationSerializer(serializers.ModelSerializer):
 class LogoutSerializer(serializers.Serializer):
     refresh = serializers.CharField()
 
-    def save(self):
-        token = RefreshToken(self.validated_data["refresh"])
+    def save(self):         #type:ignore
+        token = RefreshToken(self.validated_data["refresh"]) #type:ignore
         token.blacklist()

@@ -35,4 +35,4 @@ class User(AbstractUser):
 
     REQUIRED_FIELDS = []
 
-    objects = UserManager()
+    objects = UserManager() #type:ignore

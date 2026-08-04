@@ -17,12 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-)
+    TokenObtainPairView, TokenRefreshView,)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/auth/", include("accounts.urls")),
     path("api/", include("health.urls")),
+    path("api/companies/", include("companies.urls")),
+    path("api/applications/", include("applications.urls")),
 ]
