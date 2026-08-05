@@ -61,7 +61,7 @@ class JobViewSet(viewsets.ModelViewSet):
         "-created_at",
     ]
 
-    def get_queryset(self):
+    def get_queryset(self):    #type:ignore
         queryset = Job.objects.select_related(
             "company",
             "created_by",
@@ -71,7 +71,7 @@ class JobViewSet(viewsets.ModelViewSet):
 
         if (
             user.is_authenticated
-            and user.role == user.Role.RECRUITER
+            and user.role == user.Role.RECRUITER    #type:ignore
         ):
             return queryset.filter(created_by=user)
 

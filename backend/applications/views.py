@@ -24,10 +24,10 @@ class ApplicationViewSet(viewsets.ReadOnlyModelViewSet):
         "job__company",
     )
 
-    def get_queryset(self):
+    def get_queryset(self):    #type:ignore
         user = self.request.user
 
-        if user.role == user.Role.RECRUITER:
+        if user.role == user.Role.RECRUITER: #type:ignore
             return (
                 Application.objects.select_related(
                     "candidate",

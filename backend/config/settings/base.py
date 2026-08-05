@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'companies',
     'jobs',
     'applications',
+    'resumes',
 ]
 AUTH_USER_MODEL = "accounts.User"
 # Middleware
